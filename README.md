@@ -23,6 +23,7 @@
 | **Antigravity** | [AskFirst-Antigravity-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Antigravity-v0.2.zip) | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
 | **WorkBuddy** | [AskFirst-WorkBuddy-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-WorkBuddy-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
 | **Chrome / Edge 浏览器** | [AskFirst-Browser-Extension-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Browser-Extension-v0.2.zip) | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
+| **跨 Agent 本地共享记忆（可选配套）** | [AskFirst-Shared-Memory-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Shared-Memory-v0.2.zip) | 解压 → Windows 双击 `一键安装共享记忆.cmd`（macOS/Linux 跑 `bash install_memory.sh`），自动打通 DSH / Codex / Antigravity / WorkBuddy 共用同一份本地记忆（公开区与私密区硬隔离，防并发写坏） |
 
 ## 仓库目录结构
 
@@ -34,7 +35,8 @@
 │   ├── codex/                   # Codex 插件源码与安装卸载脚本
 │   ├── antigravity/             # Antigravity 插件源码与安装卸载脚本
 │   ├── workbuddy/               # WorkBuddy 插件源码与安装卸载脚本
-│   └── browser-extension/       # Chrome / Edge 浏览器扩展源码
+│   ├── browser-extension/       # Chrome / Edge 浏览器扩展源码
+│   └── shared-memory/           # 跨 Agent 本地共享记忆包（零 Python，一键打通四端）
 ├── LICENSE                      # 非商业源码可见许可协议
 └── README.md
 ```
@@ -47,9 +49,7 @@
 - 其他平台遇到问题欢迎直接提 Issue 或群里反馈。
 
 ## 后续计划（内测打磨中）
-以下能力目前正在作者本地自用验证，打磨稳定后会陆续放出来（现版本 v0.2.0 暂未包含）：
-- **打通全 Agent 的统一本地长期记忆**：让 DSH、Codex、Antigravity、WorkBuddy 等多个客户端共享同一份本地记忆，换客户端不用从头复述项目背景和踩过的坑；
-- **个人习惯与偏好驱动的提示词调优**：自动记住你的做事习惯、说话口吻和忌讳项，并提供本地可视化面板随时手动勾选或纠偏。
+- **个人习惯与偏好驱动的提示词调优**：在跨 Agent 共享记忆的基础上，自动结合你的做事习惯、说话口吻和历史避坑项来微调提示词，并提供本地可视化面板随时手动勾选或纠偏（目前正在作者本地自用攒反馈，验证稳定后开放）。
 
 ## 许可协议
 本项目采用 **非商业源码可见许可**（详见 [`LICENSE`](./LICENSE)）：个人免费自用与学习研究，未经作者书面授权禁止任何形式的商业使用、二次打包售卖或集成进收费产品。
