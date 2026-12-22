@@ -12,19 +12,34 @@
 
 你本来就说清楚的普通指令，它会完全静默放行，不打扰。全靠本机小模型离线跑，**不联网、不用配 Python、也不用上传你的聊天内容**。
 
-## 支持平台与快速安装
+## 支持平台与按需下载（不用全下，用哪个下哪个）
 
-仓库本身只保存轻量源码，各平台的**完整离线包（已内置本地模型与一键安装脚本）**统一放在右侧 **[Releases](https://github.com/world-breaker/askfirst-dsh/releases)**：
+仓库本身只保存轻量源码（共几十 KB），各平台的**独立离线包（每个约 17.6 MB，内置本地模型与一键安装脚本）**挂在 **[Releases `v0.2.0`](https://github.com/world-breaker/askfirst-dsh/releases/tag/v0.2.0)**，按你用的客户端点对应链接单独下载即可：
 
-| 平台 | 下载包（Releases `v0.2.0`） | 安装方式 |
+| 平台 | 单独下载（点击直下） | 安装方式 |
 | :--- | :--- | :--- |
-| **DSH（肥鱼）** | `AskFirst-DSH-v0.2.zip` | 解压到固定目录 → Windows 双击 `一键安装到DSH.cmd`（macOS/Linux 跑 `bash install_dsh.sh`）→ 重启 DSH |
-| **Codex** | `AskFirst-Codex-v0.2.zip` | 解压到固定目录 → Windows 双击 `一键安装到Codex.cmd` → 重启 Codex（仅写 `hooks.json`，不动任何账号配置） |
-| **Antigravity** | `AskFirst-Antigravity-v0.2.zip` | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
-| **WorkBuddy** | `AskFirst-WorkBuddy-v0.2.zip` | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
-| **Chrome / Edge 浏览器** | `AskFirst-Browser-Extension-v0.2.zip` | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
+| **DSH（肥鱼）** | [AskFirst-DSH-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-DSH-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到DSH.cmd`（macOS/Linux 跑 `bash install_dsh.sh`）→ 重启 DSH |
+| **Codex** | [AskFirst-Codex-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Codex-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到Codex.cmd` → 重启 Codex（仅写 `hooks.json`，不动任何账号配置） |
+| **Antigravity** | [AskFirst-Antigravity-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Antigravity-v0.2.zip) | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
+| **WorkBuddy** | [AskFirst-WorkBuddy-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-WorkBuddy-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
+| **Chrome / Edge 浏览器** | [AskFirst-Browser-Extension-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Browser-Extension-v0.2.zip) | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
 
-> 所有客户端包安装前都会自动备份原配置，并附带 `一键卸载.cmd`。想先审代码再装，直接翻本仓库源码即可，和 Release 包完全一致。
+## 仓库目录结构
+
+```text
+.
+├── core/                        # 五端共用的纯本地离线推理引擎与分词词表
+├── plugins/
+│   ├── dsh/                     # DSH（肥鱼）插件源码与安装卸载脚本
+│   ├── codex/                   # Codex 插件源码与安装卸载脚本
+│   ├── antigravity/             # Antigravity 插件源码与安装卸载脚本
+│   ├── workbuddy/               # WorkBuddy 插件源码与安装卸载脚本
+│   └── browser-extension/       # Chrome / Edge 浏览器扩展源码
+├── LICENSE                      # 非商业源码可见许可协议
+└── README.md
+```
+
+> 所有客户端包安装前都会自动备份原配置，并附带 `一键卸载.cmd`。想先审代码再装，直接翻看 `core/` 和对应 `plugins/` 目录即可，和 Release 包里的代码完全一致。
 
 ## 内测吐槽与反馈
 当前是内测版，最想收集的是**「乱触发」**和**「帮倒忙」**的真实案例：
