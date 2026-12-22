@@ -1,0 +1,25 @@
+AskFirst (问准) Non-Commercial Source-Available License v1.0
+
+Copyright (c) 2026 world-breaker (AskFirst / 问准). All rights reserved.
+
+【中文说明】
+本仓库中的全部源代码、提示词模板、规则逻辑以及随 Release 发布的本地模型权重文件，均受版权保护，按以下条款授权使用：
+
+1. 允许的范围（个人非商业自用）：
+   - 你可以自由查看、下载、在个人设备上运行本软件及其配套模型，用于个人日常使用、学习研究或体验测试。
+   - 你可以向作者提交 Issue、反馈或改进建议。
+
+2. 禁止的范围（未经书面授权严禁商用）：
+   - 禁止将本项目的代码、提示词、规则或模型权重用于任何形式的商业用途，包括但不限于：直接或间接售卖、打包进收费软件/SaaS/会员服务、对外提供付费托管或接口服务、作为商业产品的内置组件分发。
+   - 禁止去除或修改本版权与许可声明后重新分发。
+
+3. 商业授权联系：
+   - 如需用于团队内部部署、商业集成或二次分发，请通过 GitHub Issue 联系作者获取正式书面授权。
+
+4. 免责声明：
+   - 本软件按“现状”提供，不附带任何明示或暗示的担保。使用本软件产生的任何直接或间接后果由使用者自行承担。
+
+---
+
+[English Summary]
+Permission is granted to view, download, and run this software and its accompanying model weights solely for personal, non-commercial use and evaluation. Any commercial use, redistribution, resale, SaaS/API hosting, or integration into commercial products without prior written permission from the copyright holder is strictly prohibited. All other rights are reserved.
