@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>问准 · 离线体验</title><link rel="stylesheet" href="demo.css"><script type="module" src="entry.mjs"></script></head>
+<body><main>
+  <div class="tag">问准 AskFirst / 本机沙盒</div>
+  <h1>先在离线输入框试一遍</h1>
+  <p>这里只模拟网页输入框，不连接聊天网站。默认使用演示权重。按下面示例看提醒；有建议时，任选一条，加入后可撤销。</p>
+  <div class="switches" aria-label="切换编辑器">
+    <button type="button" data-editor-tab="textarea" aria-pressed="true">受控 textarea</button>
+    <button type="button" data-editor-tab="editable" aria-pressed="false">分段 contenteditable</button>
+  </div>
+  <div class="examples" aria-label="填入合成示例">
+    <button type="button" data-example="你好">试静默</button>
+    <button type="button" data-example="今天票价多少钱">试风险提醒</button>
+    <button type="button" data-example="只改第二段的语气，其余原样保留">试局部改稿</button>
+    <button type="button" data-example="帮我给同事发条微信，委婉拒绝周末一起吃饭">试日常消息</button>
+    <button type="button" data-example="帮我选一款扫地机器人，预算还没定。">试先问条件</button>
+    <button type="button" data-example="我准备买很多课程，这个计划哪里不靠谱？">试挑毛病</button>
+    <button type="button" data-example="这个合同条款里的免赔额是什么意思？">试讲卡点</button>
+  </div>
+  <p class="tip">当前输入已自己想清楚也可以不加提示。要测试宿主拒绝修改，请先填例句，再勾选「模拟宿主拒绝」。</p>
+  <label class="veto"><input id="veto" type="checkbox"> 模拟宿主拒绝插件写入，查看剪贴板反馈</label>
+  <section class="editor" data-demo-editor-panel="textarea">
+    <label for="plain">受控 textarea</label>
+    <textarea id="plain" data-askfirst-demo-editor placeholder="在这里输入任意合成文字" rows="5"></textarea>
+    <button type="button" data-demo-manual>模拟手动完成一轮（只清空）</button>
+  </section>
+  <section class="editor" data-demo-editor-panel="editable" hidden>
+    <div id="rich-label">分段编辑器</div>
+    <div class="ProseMirror" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="rich-label" data-askfirst-demo-editor id="rich"><p><br></p></div>
+    <button type="button" data-demo-manual>模拟手动完成一轮（只清空）</button>
+  </section>
+  <p id="manual-status" aria-live="polite"></p>
+  <p class="tip">Alt+Q 可手动选补丁。只有你确认时才写入；不会点击发送。此页没有发送接口。</p>
+</main></body></html>

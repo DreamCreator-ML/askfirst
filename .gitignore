@@ -1,6 +1,10 @@
 # Model weights and WASM runtime binaries are distributed via GitHub Releases
 models/*.onnx
 runtime/
+plugins/*/models/*.onnx
+plugins/*/runtime/
+browser-extension/models/*.onnx
+browser-extension/models/runtime/
 *.zip
 *.log
 *.jsonl

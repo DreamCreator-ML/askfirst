@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreInvocation": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/ag_pre_invocation.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

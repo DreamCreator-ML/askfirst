@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问准 AskFirst</title><link rel="stylesheet" href="./popup.css"><script type="module" src="./popup.mjs"></script>
+</head><body>
+<header><div class="mark" aria-hidden="true">问</div><div><h1>问准</h1><p>发送前顺手补一句，让 AI 一次答对</p></div></header>
+<main>
+  <section aria-label="开关">
+    <label class="row"><span>全局启用</span><input id="global" type="checkbox" disabled></label>
+    <label class="row"><span>当前站点 <small id="site">识别中</small></span><input id="site-toggle" type="checkbox" disabled></label>
+    <label class="row"><span>发送时自动附带优化</span><input id="auto-attach" type="checkbox" disabled></label>
+  </section>
+  <section aria-label="识别模式">
+    <label for="engine">识别模式</label>
+    <select id="engine" disabled><option value="auto">自动（推荐）</option><option value="onnx">本地小模型</option><option value="lite">轻量规则</option></select>
+    <p class="small" id="status" role="status">正在读取设置…</p>
+    <p class="small" id="daemon-status">正在检测共享记忆大脑…</p>
+    <p class="small" id="engine-note"></p>
+  </section>
+  <section aria-label="本地记录">
+    <div class="row"><span>最近 5 条</span><button id="clear" type="button" disabled>清空</button></div>
+    <p class="small">只记时间、站点和提醒类型，不保存原话；关闭浏览器后清除。</p>
+    <ul id="recent"></ul>
+  </section>
+  <section aria-label="旧版记录">
+    <button id="feedback-clear" type="button" disabled>清除旧版本机草稿记录</button>
+    <p class="small">新版不收集草稿原文。只在你点这里时清除旧版曾手动保存的记录。</p>
+    <p id="feedback-status" class="small" role="status"></p>
+  </section>
+  <button class="primary" id="open-ui" type="button">打开个人记忆控制台</button>
+  <button class="secondary" id="demo" type="button">打开离线体验页</button>
+</main>
+</body></html>

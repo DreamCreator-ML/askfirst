@@ -1,6 +1,6 @@
-# 问准（AskFirst）— DSH 独立离线插件（内测 v0.1）
+# 问准（AskFirst）— 全平台独立离线插件（内测 v0.2）
 
-给 **DSH（DeepSeek Harness / 肥鱼）** 装的本地自动把关插件——**省得你每次发消息前都得自己写“先别动手，问清楚再干”、“别顺着夸我”、“别动其他代码”。**
+给 **DSH（肥鱼）/ Codex / Antigravity / WorkBuddy / Chrome & Edge 浏览器** 装的本地自动把关插件——**省得你每次发消息前都得自己写“先别动手，问清楚再干”、“别顺着夸我”、“别动其他代码”。**
 
 在你发出消息之前，本机内置的轻量小模型会先扫一眼，只在真需要的时候给大模型补一句针对性提醒：
 
@@ -10,34 +10,26 @@
 - **局部改稿不越界，写对外消息不硬编**：只改一处时按住它不动其他内容、试写不覆盖正式稿；代写或调语气时写成自然人话，对象或事实还不确定就先问清，不替你瞎编承诺。
 - **高危动作和事实矛盾，动手前先拦一下**：删文件、强推、外发敏感名单，或者材料里明明还没确认的事却要往外说“已完成”时，先提醒核对状态和范围。
 
-你本来就说清楚的普通指令，它会完全静默放行，不打扰。全靠本机小模型离线跑，不联网、不用配 Python、也不上传你的聊天内容。
+你本来就说清楚的普通指令，它会完全静默放行，不打扰。全靠本机小模型离线跑，**不联网、不用配 Python、也不用上传你的聊天内容**。
 
-## 隐私与运行说明
-- **100% 本地离线推理**：内置轻量本地模型，**不联网、不发任何外部请求、不需要 API Key、不需要装 Python 或 `npm install`**。
-- **不上传、不存聊天原文**：全部源码都在本仓库公开可审。本机仅可选记录触发类型统计（`~/.dsh/askfirst-feedback.jsonl`），默认不保存你的提问原文。
+## 支持平台与快速安装
 
-## 快速安装（推荐：直接下载完整包）
-仓库本身只保存轻量源码，模型权重与本地运行时打包在 **GitHub Releases** 里：
+仓库本身只保存轻量源码，各平台的**完整离线包（已内置本地模型与一键安装脚本）**统一放在右侧 **[Releases](https://github.com/world-breaker/askfirst-dsh/releases)**：
 
-1. 打开右侧 **[Releases](https://github.com/world-breaker/askfirst-dsh/releases)**，下载最新版的 `AskFirst-DSH-Standalone-v0.1.zip`（约 17.6 MB，已包含源码 + 本地离线模型 + 一键安装脚本）。
-2. 解压到一个**不会被随手删掉**的固定文件夹（例如 `D:\Tools\askfirst-dsh\`）。
-3. 运行安装脚本：
-   - **Windows**：双击 `一键安装到DSH.cmd`（或用 PowerShell 运行 `install_dsh.ps1`）。
-   - **macOS / Linux**：终端执行 `bash install_dsh.sh`。
-4. **完全退出并重新打开 DSH**，正常发消息即可。命中时对话里会出现一行简短的「问准 · ...」折叠提示，未命中则完全无感。
+| 平台 | 下载包（Releases `v0.2.0`） | 安装方式 |
+| :--- | :--- | :--- |
+| **DSH（肥鱼）** | `AskFirst-DSH-v0.2.zip` | 解压到固定目录 → Windows 双击 `一键安装到DSH.cmd`（macOS/Linux 跑 `bash install_dsh.sh`）→ 重启 DSH |
+| **Codex** | `AskFirst-Codex-v0.2.zip` | 解压到固定目录 → Windows 双击 `一键安装到Codex.cmd` → 重启 Codex（仅写 `hooks.json`，不动任何账号配置） |
+| **Antigravity** | `AskFirst-Antigravity-v0.2.zip` | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
+| **WorkBuddy** | `AskFirst-WorkBuddy-v0.2.zip` | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
+| **Chrome / Edge 浏览器** | `AskFirst-Browser-Extension-v0.2.zip` | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
 
-> 如果想先审源码再装，直接翻看本仓库的 [`index.mjs`](./index.mjs) 和 [`router_standalone.mjs`](./router_standalone.mjs) 即可，和 Release 包里的代码完全一致。
+> 所有客户端包安装前都会自动备份原配置，并附带 `一键卸载.cmd`。想先审代码再装，直接翻本仓库源码即可，和 Release 包完全一致。
 
 ## 内测吐槽与反馈
-当前是内测 v0.1，最想收集的是**「乱触发」**和**「帮倒忙」**的真实案例。你可以在 DSH 对话里直接发：
-- `/askfirst-fb 有用`
-- `/askfirst-fb 乱触发`
-- `/askfirst-fb 帮倒忙`
-- `/askfirst-fb 导出`（查看本机累计触发与反馈计数，不含原文，方便复制到群里或提 Issue）
-
-## 卸载
-- **Windows**：双击 `一键卸载.cmd`；
-- 安装时会自动备份原配置为 `cordis.patch.yml.askfirst.bak`，卸载后重启 DSH 即可完全还原。
+当前是内测版，最想收集的是**「乱触发」**和**「帮倒忙」**的真实案例：
+- 在 DSH 里可以直接发 `/askfirst-fb 有用`、`/askfirst-fb 乱触发`、`/askfirst-fb 帮倒忙` 或 `/askfirst-fb 导出`；
+- 其他平台遇到问题欢迎直接提 Issue 或群里反馈。
 
 ## 许可协议
 本项目采用 **非商业源码可见许可**（详见 [`LICENSE`](./LICENSE)）：个人免费自用与学习研究，未经作者书面授权禁止任何形式的商业使用、二次打包售卖或集成进收费产品。

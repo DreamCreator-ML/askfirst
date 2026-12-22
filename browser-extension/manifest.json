@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "问准 AskFirst",
+  "version": "0.4.0",
+  "description": "在网页 AI 输入框前提供可撤销的本地提醒、快捷补全与共享个人记忆，不替你发送。",
+  "minimum_chrome_version": "123",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18731/*"
+  ],
+  "background": {
+    "service_worker": "src/engine/worker.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "问准 AskFirst",
+    "default_popup": "src/popup/index.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' http://127.0.0.1:18731; style-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://doubao.com/*",
+        "https://www.doubao.com/*",
+        "https://chat.deepseek.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://kimi.com/*",
+        "https://www.kimi.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "src/content.bundle.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

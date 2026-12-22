@@ -1,0 +1,10 @@
+:root{color-scheme:light;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#16392e;background:#eaf1eb}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}
+main{background:#fafffa;max-width:760px;min-height:90vh;margin:5vh auto;padding:clamp(15px,4vw,36px);border-radius:18px;border:1px solid #ccdcd5}
+h1{line-height:1.15;color:#164d3c;font-size:clamp(27px,5vw,42px);margin:9px 0}
+p{margin:13px 0}.tag{font-size:13px;font-weight:700;letter-spacing:.08em;color:#316d59}.tip{font-size:14px;color:#40564c}.switches,.examples{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{padding:5px 10px;border-radius:8px;border:1px solid #b2c7bc;background:white;color:#164d3c;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:#225a49;color:white}button:focus-visible{outline:2px solid #0b6aa9;outline-offset:2px}
+.editor{margin-top:14px}.editor[hidden]{display:none}.editor label{display:block;font-weight:bold}
+textarea,.ProseMirror{width:100%;min-height:140px;padding:10px;color:inherit;font:inherit;background:white;border:1px solid #a3baaf;border-radius:8px;display:block;margin:4px 0 9px;overflow-wrap:anywhere}
+.ProseMirror p{margin:0}.veto{font-size:14px}

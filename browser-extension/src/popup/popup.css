@@ -1,0 +1,22 @@
+:root{font:14px/1.55 system-ui,sans-serif;color:#132b29;background:#f4f9f7; color-scheme:light}
+*{box-sizing:border-box}
+body{width:310px;margin:0;padding:15px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header .mark{display:grid;place-items:center;width:40px;height:40px;background:#076552;color:white;border-radius:12px;font-weight:700}
+h1,p{margin:0}h1{font-size:19px}
+header p,.small,small{color:#4a6661;font-size:12px}
+section{background:#fff;border:1px solid #dce8e4;border-radius:11px;padding:9px 11px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:28px}.row+.row{border-top:1px solid #edf2ef}
+#site{margin-inline-start:4px}input{width:16px;height:16px;accent-color:#076552}
+button,select{border:1px solid #b1c8c2;background:#fff;border-radius:7px;color:#075c49;padding:3px 7px;font:inherit}
+button:disabled,select:disabled{opacity:.55}button:not(:disabled){cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #08775f;outline-offset:2px}
+select{margin-left:5px;max-width:170px}
+#engine-note{color:#84530c;margin-top:2px}
+ul{margin:5px 0 0;padding-left:17px;font-size:12px}
+.primary{width:100%;padding:8px;background:#076552;color:#fff;border-color:#076552;margin-bottom:6px;font-weight:600}
+.secondary{width:100%;padding:6px;background:#fff;color:#075c49;border-color:#b1c8c2}
+#daemon-status{margin-top:3px;color:#5b6b7a}
+#daemon-status[data-online="1"]{color:#047857;font-weight:600}
+
+#feedback-save{display:block;width:100%;margin:5px 0} #feedback-status{overflow-wrap:anywhere}

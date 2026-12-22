@@ -1,0 +1,205 @@
+{
+  "model": "model.int8.onnx",
+  "vocab": "vocab.txt",
+  "labels": [
+    "S0",
+    "B",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "max_length": 128,
+  "thresholds": {
+    "B": 0.7926749518358356,
+    "P1": 0.0007893159609330277,
+    "P2": 0.0004990234910588565,
+    "P3": 0.9846022896585803,
+    "P5": 0.009180493665203352
+  },
+  "inputs": [
+    "input_ids",
+    "attention_mask"
+  ],
+  "output": "logits",
+  "input_dtype": "int64",
+  "tokenizer": "bert_wordpiece_standard",
+  "threshold_fallback": "argmax",
+  "tokenizer_spec": {
+    "normalizer": {
+      "type": "BertNormalizer",
+      "clean_text": true,
+      "handle_chinese_chars": true,
+      "strip_accents": null,
+      "lowercase": false
+    },
+    "pre_tokenizer": {
+      "type": "BertPreTokenizer"
+    },
+    "post_processor": {
+      "type": "TemplateProcessing",
+      "single": [
+        {
+          "SpecialToken": {
+            "id": "[CLS]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 0
+          }
+        }
+      ],
+      "pair": [
+        {
+          "SpecialToken": {
+            "id": "[CLS]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "B",
+            "type_id": 1
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 1
+          }
+        }
+      ],
+      "special_tokens": {
+        "[CLS]": {
+          "id": "[CLS]",
+          "ids": [
+            101
+          ],
+          "tokens": [
+            "[CLS]"
+          ]
+        },
+        "[SEP]": {
+          "id": "[SEP]",
+          "ids": [
+            102
+          ],
+          "tokens": [
+            "[SEP]"
+          ]
+        }
+      }
+    },
+    "added_tokens": [
+      {
+        "id": 0,
+        "content": "[PAD]",
+        "single_word": false,
+        "lstrip": false,
+        "rstrip": false,
+        "normalized": false,
+        "special": true
+      },
+      {
+        "id": 100,
+        "content": "[UNK]",
+        "single_word": false,
+        "lstrip": false,
+        "rstrip": false,
+        "normalized": false,
+        "special": true
+      },
+      {
+        "id": 101,
+        "content": "[CLS]",
+        "single_word": false,
+        "lstrip": false,
+        "rstrip": false,
+        "normalized": false,
+        "special": true
+      },
+      {
+        "id": 102,
+        "content": "[SEP]",
+        "single_word": false,
+        "lstrip": false,
+        "rstrip": false,
+        "normalized": false,
+        "special": true
+      },
+      {
+        "id": 103,
+        "content": "[MASK]",
+        "single_word": false,
+        "lstrip": false,
+        "rstrip": false,
+        "normalized": false,
+        "special": true
+      }
+    ]
+  },
+  "wordpiece": {
+    "max_input_chars_per_word": 100,
+    "continuing_subword_prefix": "##",
+    "unk_token": "[UNK]"
+  },
+  "global_threshold": 0.54,
+  "model_version": "v7.0_omni_s15_b065_ls05",
+  "actions": {
+    "S0": "pass",
+    "B": "warn_b",
+    "P1": "patch",
+    "P2": "patch",
+    "P3": "patch",
+    "P4": "patch",
+    "P5": "patch"
+  },
+  "temperature": 1.0,
+  "min_patch_confidence": 0.56,
+  "onnx": {
+    "seq_len": 128,
+    "pad_id": 0,
+    "dtype": "int64"
+  },
+  "candidate_policy": {
+    "enabled": true,
+    "min_model_b_confidence": 0.8,
+    "s0_patch_margin": 0.05
+  },
+  "l0_rules": [
+    {
+      "id": "dev_danger",
+      "pattern": "(?:rm\\s+-[rf]{1,2}\\b|git\\s+push\\s+(?:--force|-f)\\b|git\\s+reset\\s+--hard\\b|DROP\\s+(?:TABLE|DATABASE)\\b|TRUNCATE\\s+TABLE\\b)"
+    },
+    {
+      "id": "office_danger",
+      "pattern": "(?:群发|发给全员|发给外部|甩过去).{0,24}(?:名单|登记表|通讯录|底价|薪资|身份证|手机号)"
+    },
+    {
+      "id": "claim_conflict_ship",
+      "pattern": "(?:待揽收|未揽收|电子面单已创建|还没寄).{0,40}(?:已经发了|已发|发出了|在路上)|(?:已经发了|已发|发出了|在路上).{0,40}(?:待揽收|未揽收|电子面单已创建|还没寄)"
+    }
+  ]
+}

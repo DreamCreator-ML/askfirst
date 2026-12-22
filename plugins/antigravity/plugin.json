@@ -1,0 +1,5 @@
+{
+  "name": "askfirst",
+  "version": "0.2.0",
+  "description": "问准（AskFirst）：纯本地离线意图把关插件，发消息前判断是否先澄清需求、冷静审方案或核对状态"
+}
