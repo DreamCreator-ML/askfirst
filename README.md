@@ -1,5 +1,7 @@
 # 问准（AskFirst）— 全平台独立离线插件（内测 v0.2）
 
+> **[v0.3.0 Beta 1 · 工具调用静默观察](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0-beta.1)** 是 Codex 和 Antigravity 的独立实验组件，默认关闭，只记录、不拦截。[安装与限制](plugins/tool-observer/README.md)　下方仍为 v0.2 主插件和共享记忆包的说明。
+
 给 **DSH（肥鱼）/ Codex / Antigravity / WorkBuddy / Chrome & Edge 浏览器** 装的本地自动把关插件——**省得你每次发消息前都得自己写“先别动手，问清楚再干”、“别顺着夸我”、“别动其他代码”。**
 
 在你发出消息之前，本机内置的轻量小模型会先扫一眼，只在真需要的时候给大模型补一句针对性提醒：
@@ -23,16 +25,16 @@
 
 ## 支持平台与按需下载（不用全下，用哪个下哪个）
 
-仓库本身只保存轻量源码（共几十 KB），各平台的**独立离线包（每个约 17.6 MB，内置本地模型与一键安装脚本）**挂在 **[Releases `v0.2.0`](https://github.com/world-breaker/askfirst-dsh/releases/tag/v0.2.0)**，按你用的客户端点对应链接单独下载即可：
+仓库本身只保存轻量源码（共几十 KB），各平台的**独立离线包（每个约 17.6 MB，内置本地模型与一键安装脚本）**挂在 **[Releases `v0.2.0`](https://github.com/world-breaker/askfirst/releases/tag/v0.2.0)**，按你用的客户端点对应链接单独下载即可：
 
 | 平台 | 单独下载（点击直下） | 安装方式 |
 | :--- | :--- | :--- |
-| **DSH（肥鱼）** | [AskFirst-DSH-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-DSH-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到DSH.cmd`（macOS/Linux 跑 `bash install_dsh.sh`）→ 重启 DSH |
-| **Codex** | [AskFirst-Codex-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Codex-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到Codex.cmd` → 重启 Codex（仅写 `hooks.json`，不动任何账号配置） |
-| **Antigravity** | [AskFirst-Antigravity-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Antigravity-v0.2.zip) | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
-| **WorkBuddy** | [AskFirst-WorkBuddy-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-WorkBuddy-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
-| **Chrome / Edge 浏览器** | [AskFirst-Browser-Extension-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Browser-Extension-v0.2.zip) | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
-| **跨 Agent 本地共享记忆（可选配套）** | [AskFirst-Shared-Memory-v0.2.zip](https://github.com/world-breaker/askfirst-dsh/releases/download/v0.2.0/AskFirst-Shared-Memory-v0.2.zip) | 解压 → Windows 双击 `一键安装共享记忆.cmd`（macOS/Linux 跑 `bash install_memory.sh`），自动打通 DSH / Codex / Antigravity / WorkBuddy 共用同一份本地记忆（公开区与私密区硬隔离，防并发写坏） |
+| **DSH（肥鱼）** | [AskFirst-DSH-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-DSH-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到DSH.cmd`（macOS/Linux 跑 `bash install_dsh.sh`）→ 重启 DSH |
+| **Codex** | [AskFirst-Codex-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Codex-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到Codex.cmd` → 重启 Codex（仅写 `hooks.json`，不动任何账号配置） |
+| **Antigravity** | [AskFirst-Antigravity-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Antigravity-v0.2.zip) | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
+| **WorkBuddy** | [AskFirst-WorkBuddy-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-WorkBuddy-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
+| **Chrome / Edge 浏览器** | [AskFirst-Browser-Extension-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Browser-Extension-v0.2.zip) | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
+| **跨 Agent 本地共享记忆（可选配套）** | [AskFirst-Shared-Memory-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Shared-Memory-v0.2.zip) | 解压 → Windows 双击 `一键安装共享记忆.cmd`（macOS/Linux 跑 `bash install_memory.sh`），自动打通 DSH / Codex / Antigravity / WorkBuddy 共用同一份本地记忆（公开区与私密区硬隔离，防并发写坏） |
 
 ## 仓库目录结构
 
