@@ -165,8 +165,8 @@
     "continuing_subword_prefix": "##",
     "unk_token": "[UNK]"
   },
-  "global_threshold": 0.54,
-  "model_version": "v7.0_omni_s15_b065_ls05",
+  "global_threshold": 0.5,
+  "model_version": "v8_1200_s15_b065_ls05",
   "actions": {
     "S0": "pass",
     "B": "warn_b",

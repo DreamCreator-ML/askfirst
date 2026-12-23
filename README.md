@@ -1,66 +1,67 @@
-# 问准（AskFirst）— 全平台独立离线插件（内测 v0.2）
+# 问准 AskFirst
 
-> **[v0.3.0 Beta 1 · 工具调用静默观察](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0-beta.1)** 是 Codex 和 Antigravity 的独立实验组件，默认关闭，只记录、不拦截。[安装与限制](plugins/tool-observer/README.md)　下方仍为 v0.2 主插件和共享记忆包的说明。
+**让 AI 更早弄懂你想做什么，少解释几遍，少返工几次。**
 
-给 **DSH（肥鱼）/ Codex / Antigravity / WorkBuddy / Chrome & Edge 浏览器** 装的本地自动把关插件——**省得你每次发消息前都得自己写“先别动手，问清楚再干”、“别顺着夸我”、“别动其他代码”。**
+你照常向 AI 提要求：写清楚了就直接放行；如果缺关键边界、方案有盲区，或者涉及高危操作与状态冲突，问准在本机毫秒级判断一次，提醒 AI 先问最关键的 1–3 个问题或核对范围再动手。它不替换你正在用的 AI；网页扩展只给提醒，发送权完全在你手里。
 
-在你发出消息之前，本机内置的轻量小模型会先扫一眼，只在真需要的时候给大模型补一句针对性提醒：
+**最新版本：[v0.3.0 正式版下载](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0)**（全平台 6 包已升级 `v8` 端侧模型与高危规则兜底，零 Python 环境，按你用的客户端选一个即可）。
 
-- **自己还没想清楚需求时，先引导你想透再动手**：很多时候不是 AI 笨，而是我们自己也只抓到一个模糊念头。插件会先按住 AI 别闷头乱写，让它用 1–3 个彼此独立的关键问题，顺着帮你理清目标、边界和取舍，并附上简单的默认假设方便你直接拍板——把“自己硬憋 1、2、3 需求”的活交给 AI 来引导。
-- **拿方案或决定问它时，别让它顺着捧杀**：遇到拍板、选型或评审思路，让 AI 收起客套话，直接指出最容易翻车的盲区、隐含前提和更省事的替代方案，有坑就直说。
-- **遇到没吃透的概念或卡点时，用白话和例子讲明白**：想真正弄懂原理或取舍时，拦住 AI 别直接堆术语甩结论，先定位卡住的地方，用大白话加一个具体例子带你走一遍，缺条件不硬猜。
-- **局部改稿不越界，写对外消息不硬编**：只改一处时按住它不动其他内容、试写不覆盖正式稿；代写或调语气时写成自然人话，对象或事实还不确定就先问清，不替你瞎编承诺。
-- **高危动作和事实矛盾，动手前先拦一下**：删文件、强推、外发敏感名单，或者材料里明明还没确认的事却要往外说“已完成”时，先提醒核对状态和范围。
+| 主下载（v0.3.0） | 适合谁 | 安装方式 |
+| --- | --- | --- |
+| [① DSH（肥鱼）插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-DSH-v0.3.0.zip) | 在 DSH 里工作 | 解压到固定目录，Windows 双击 `一键安装到DSH.cmd`（macOS / Linux 运行 `bash install_dsh.sh`），重启 DSH |
+| [② Codex 插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Codex-v0.3.0.zip) | 用 Codex 改代码 | 解压到固定目录，Windows 双击 `一键安装到Codex.cmd`，重启 Codex，按宿主提示审核 Hook |
+| [③ Antigravity 插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Antigravity-v0.3.0.zip) | 用 Antigravity 开发 | 解压，Windows 双击 `一键安装到Antigravity.cmd`，在 Plugins 中确认 `askfirst` 已开启 |
+| [④ WorkBuddy 插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-WorkBuddy-v0.3.0.zip) | 用 WorkBuddy 工作 | 解压到固定目录，Windows 双击 `一键安装到WorkBuddy.cmd`，重启 WorkBuddy |
+| [⑤ Chrome / Edge 扩展](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Browser-Extension-v0.3.0.zip) | 在豆包、ChatGPT、DeepSeek、Kimi 网页聊天 | 解压，打开扩展管理页并开启「开发者模式」，点击「加载已解压的扩展程序」选中解压目录 |
+| [⑥ 本地共享记忆（可选）](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Shared-Memory-v0.3.0.zip) | 在多个 Agent 之间接着做同一件事 | Windows 双击 `一键安装共享记忆.cmd`（macOS / Linux 运行 `bash install_memory.sh`） |
 
-你本来就说清楚的普通指令，它会完全静默放行，不打扰。全靠本机小模型离线跑，**不联网、不用配 Python、也不用上传你的聊天内容**。
+[查看 v0.3.0 全部文件与 SHA256SUMS 校验](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0)。建议解压到固定路径，安装前留一份原配置备份。
 
-## 配套模块：跨 Agent 本地共享记忆（可选装）
+**可选第 7 包（开发者实验）：[工具调用静默观察器 v0.3.0-beta.1](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0-beta.1)** · 仅限 Windows 上支持原生 `PreToolUse` 的 Codex / Antigravity，默认关闭，需手动配置；只想少返工的日常用户不用装。
 
-如果你平时在 **DSH（肥鱼）、Codex、Antigravity、WorkBuddy** 之间来回切换，最烦的就是每个客户端记忆不互通——在一个客户端刚拍板的方案、踩过的环境坑，换个客户端全得从头讲一遍。
+## 为什么做问准？
 
-这个可选的共享记忆包（仅 8.6 KB，零 Python 依赖）会在你电脑建一本**所有客户端共用的本地共享笔记本**（`~/.askfirst-memory/`）：
-- **怎么运行**：安装脚本会自动把同一套读写规范装进你本机已有的各客户端。以后你在任意一个客户端说「把这个决定/踩坑写进共享记忆」，它会用追加日志的方式写进去并自动生成干净的 Markdown 快照；换到另一个客户端干活时，让它看一眼共享记忆就能直接接上进度。
-- **不会写坏、不串台**：所有客户端统一走“只追加流水账 + 自动重拼快照 + 留存最近 20 份备份”，多个 AI 同时开着也不会互相覆盖丢记录。
-- **公开与私密硬隔离**：AI 只会查 `shared/` 目录里的项目进展、决策和备忘；你自己放进 `private/` 目录的私密笔记，检索脚本直接跳过，不会混进共享记忆。
+写代码时一句没说清边界的要求，往往就是一轮大返工的开始（以下为说明设计思路的**构造示意**，非实测记录）：
 
-## 支持平台与按需下载（不用全下，用哪个下哪个）
+| 同一句话：「帮我把导出脚本重构一下，旧的太乱了」 | 对话走向 |
+| --- | --- |
+| 没有提醒 | AI 直接把整个脚本重写一遍，顺手改了函数签名、输出字段名和默认编码，跑完才发现下游调用全崩了。 |
+| 开启问准 | AI 先问 2 个最影响动刀范围的问题：「只拆内部函数不动外部接口，还是连输出格式一起改？需要保留旧参数兼容吗？」你回「接口、字段和编码都别动，把重复逻辑抽出来」，再精准动刀。 |
 
-仓库本身只保存轻量源码（共几十 KB），各平台的**独立离线包（每个约 17.6 MB，内置本地模型与一键安装脚本）**挂在 **[Releases `v0.2.0`](https://github.com/world-breaker/askfirst/releases/tag/v0.2.0)**，按你用的客户端点对应链接单独下载即可：
+如果你一开始就说「只把导出的列名从备注改成说明，其他都不动」，问准直接放行不插话。
 
-| 平台 | 单独下载（点击直下） | 安装方式 |
-| :--- | :--- | :--- |
-| **DSH（肥鱼）** | [AskFirst-DSH-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-DSH-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到DSH.cmd`（macOS/Linux 跑 `bash install_dsh.sh`）→ 重启 DSH |
-| **Codex** | [AskFirst-Codex-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Codex-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到Codex.cmd` → 重启 Codex（仅写 `hooks.json`，不动任何账号配置） |
-| **Antigravity** | [AskFirst-Antigravity-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Antigravity-v0.2.zip) | 解压 → Windows 双击 `一键安装到Antigravity.cmd` → 在 Plugins 中确认已开启 `askfirst` |
-| **WorkBuddy** | [AskFirst-WorkBuddy-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-WorkBuddy-v0.2.zip) | 解压到固定目录 → Windows 双击 `一键安装到WorkBuddy.cmd` → 重启 WorkBuddy（自动备份原配置） |
-| **Chrome / Edge 浏览器** | [AskFirst-Browser-Extension-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Browser-Extension-v0.2.zip) | 解压 → 浏览器打开扩展管理页 → 开启「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录（支持 ChatGPT / DeepSeek / Kimi / 豆包网页版） |
-| **跨 Agent 本地共享记忆（可选配套）** | [AskFirst-Shared-Memory-v0.2.zip](https://github.com/world-breaker/askfirst/releases/download/v0.2.0/AskFirst-Shared-Memory-v0.2.zip) | 解压 → Windows 双击 `一键安装共享记忆.cmd`（macOS/Linux 跑 `bash install_memory.sh`），自动打通 DSH / Codex / Antigravity / WorkBuddy 共用同一份本地记忆（公开区与私密区硬隔离，防并发写坏） |
+问准重点兜住这几类高频返工场景：
 
-## 仓库目录结构
+- **需求模糊先定边界**：像「重构一下」「加个缓存」「选个方案」这类缺条件的指令，先问最影响架构的 1–3 个问题再动手。
+- **方案评审不捧杀**：拿来一个实现思路或优化方案时，直说对现有接口、维护成本的实际影响，方案可行就直说，不硬挑毛病也不顺着夸。
+- **局部改代码 / 改稿**：只动你点名的片段；试写不覆盖已确认的正式稿。
+- **高危操作与状态冲突**：遇到两个同名对象没给编号却要求直接停/删，或测试还没跑完、款还没到账就要求发「已通过 / 已收到」，先提醒核对再执行。
+- **卡壳拆解**：问报错或原理时，先讲原因和关键过程，例子确有帮助才加。
 
-```text
-.
-├── core/                        # 五端共用的纯本地离线推理引擎与分词词表
-├── plugins/
-│   ├── dsh/                     # DSH（肥鱼）插件源码与安装卸载脚本
-│   ├── codex/                   # Codex 插件源码与安装卸载脚本
-│   ├── antigravity/             # Antigravity 插件源码与安装卸载脚本
-│   ├── workbuddy/               # WorkBuddy 插件源码与安装卸载脚本
-│   ├── browser-extension/       # Chrome / Edge 浏览器扩展源码
-│   └── shared-memory/           # 跨 Agent 本地共享记忆包（零 Python，一键打通四端）
-├── LICENSE                      # 非商业源码可见许可协议
-└── README.md
-```
+## 日常使用、共享记忆与停用
 
-> 所有客户端包安装前都会自动备份原配置，并附带 `一键卸载.cmd`。想先审代码再装，直接翻看 `core/` 和对应 `plugins/` 目录即可，和 Release 包里的代码完全一致。
+- **停用与卸载**：桌面端按包内 `一键卸载.cmd`（其他系统见各包脚本）移除并重启宿主；浏览器在扩展管理页关闭或移除。
+- **本地共享记忆**：独立的本机笔记本（`~/.askfirst-memory/`，追加事件日志 + Markdown 快照 + 最近 20 份备份，检索只读 `shared/` 跳过 `private/`）。在一个客户端敲定「导出字段保持兼容」后让它记入共享记忆，换另一个客户端时再查出来接着干。详见 [共享记忆说明](plugins/shared-memory/README.md)。
+- **工具调用观察器**：面向 Codex / Antigravity 原生 `PreToolUse` Hook，默认关闭，手动开启后单次采集 15 分钟，纯规则记录类别、原因码与摘要，不调模型也不拦截执行。详见 [观察器配置与卸载说明](https://github.com/world-breaker/askfirst/blob/v0.3.0-beta.1/plugins/tool-observer/README.md)。
 
-## 内测吐槽与反馈
-当前是内测版，最想收集的是**「乱触发」**和**「帮倒忙」**的真实案例：
-- 在 DSH 里可以直接发 `/askfirst-fb 有用`、`/askfirst-fb 乱触发`、`/askfirst-fb 帮倒忙` 或 `/askfirst-fb 导出`；
-- 其他平台遇到问题欢迎直接提 Issue 或群里反馈。
+## 技术读者：从一条消息顺着源码读
 
-## 后续计划（内测打磨中）
-- **个人习惯与偏好驱动的提示词调优**：在跨 Agent 共享记忆的基础上，自动结合你的做事习惯、说话口吻和历史避坑项来微调提示词，并提供本地可视化面板随时手动勾选或纠偏（目前正在作者本地自用攒反馈，验证稳定后开放）。
+问准把意图分类和引导做成发消息前的本地轻量层，而不是再调一次云端大模型改写。以下是 `main` 分支的核心代码路径：
 
-## 许可协议
-本项目采用 **非商业源码可见许可**（详见 [`LICENSE`](./LICENSE)）：个人免费自用与学习研究，未经作者书面授权禁止任何形式的商业使用、二次打包售卖或集成进收费产品。
+1. **接消息**：[Codex UserPromptSubmit](plugins/codex/codex_user_prompt_submit.mjs)、[DSH pre-step](plugins/dsh/index.mjs)、[Antigravity PreInvocation](plugins/antigravity/scripts/ag_pre_invocation.mjs)、[WorkBuddy UserPromptSubmit](plugins/workbuddy/wb_user_prompt_submit.mjs) 分别接入各自宿主事件。
+2. **做判断**：[独立本地路由器](core/router_standalone.mjs) 先跑开发/办公高危与状态冲突规则及快速放行，再按需走本地 WordPiece + ONNX/WASM 推理，输出 `S0`（放行）、`B`（核对提醒）或 `P1–P5`（五类引导场景），低置信度默认回落 `S0`。[浏览器端路由](plugins/browser-extension/src/core/router_web.mjs) 走独立的 Lite/ONNX 路径。
+3. **注提示**：Codex 返回 `additionalContext`，Antigravity 走 `injectSteps`，WorkBuddy 追加上下文，DSH 附在下游事件消息中；命中 `S0` 或异常时返回空对象，不影响正常聊天。
+4. **工具观察（独立链路）**：[观察器入口](plugins/tool-observer/observe.mjs) → [规则匹配](plugins/tool-observer/rules.mjs) → [本地状态](plugins/tool-observer/storage.mjs)，带时间窗、输入上限与并发锁，不依赖分类模型。
+5. **共享记忆（独立组件）**：[本地记忆读写](plugins/shared-memory/memory.mjs) 按需调用 `append` / `search` / `rebuild`，与分类器解耦。
+
+浏览器扩展入口：[Manifest](plugins/browser-extension/manifest.json)、[引擎入口](plugins/browser-extension/src/engine/worker.mjs)、[输入框适配](plugins/browser-extension/src/adapters/index.mjs)。模型权重与 WASM 运行时随 Release 发行包提供，不放在源码树中。
+
+## 隐私、边界与反馈
+
+- **本地判断**：问准本身不向任何远程服务器发送你的聊天内容；原 AI 客户端仍按各自条款处理你的消息。DSH 反馈、共享记忆与观察器状态均存在本机（观察器不存原始聊天或命令正文），对外贴日志前请自行脱敏。
+- **边界**：问准提供前置提醒，不是强制审批引擎；分类存在漏判或误判可能，大模型也未必每次照做，高风险操作请人工复核。
+- **反馈**：欢迎在 Issue 提交脱敏后的「漏提醒」「乱触发」案例；DSH 内也可用 `/askfirst-fb 有用|乱触发|帮倒忙|导出` 记录反馈。
+
+## 许可
+
+采用 [非商业源码可见许可（LICENSE）](LICENSE)：个人非商业自用、学习研究和体验测试免费；未经书面授权禁止商用、二次分发、售卖或集成进收费产品。商业或团队授权请通过 GitHub Issue 联系。
