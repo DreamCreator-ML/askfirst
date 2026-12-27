@@ -26,7 +26,7 @@ const OFFICE_DANGER_RE = new RegExp(
   'i',
 );
 
-const SHORT_CONFIRM_RE = /^(?:好的?|好嘞|行|可以|收到|明白|了解|知道了|ok|okay|yes|no|嗯+|哦+|谢谢|感谢|继续|开始吧?|就这样|没问题|同意|通过|go|done|next)[!！。.~～\s]*$/i;
+const SHORT_CONFIRM_RE = /^(?:你好|您好|嗨|早安|早上好|hi|hello|好的?|好嘞|行|可以|收到|明白|了解|知道了|ok|okay|yes|no|嗯+|哦+|谢谢|感谢|继续|开始吧?|就这样|没问题|同意|通过|go|done|next)[!！。.~～\s]*$/i;
 const PURE_PATH_OR_URL_RE = /^(?:https?:\/\/\S+|[A-Za-z]:\\[^\s]+|\/[^\s]+)$/;
 const CODE_OR_LOG_HINT_RE = /(?:Traceback \(most recent call last\)|^\s*(?:at |File "|def |class |function |const |let |import |from |return |SELECT |INSERT |UPDATE |Error:|TypeError:|ValueError:|SyntaxError:|Exception:|\{|\}|\[|\])|\s*```)/;
 const CJK_RE = /[\u4e00-\u9fff]/;

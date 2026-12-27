@@ -200,10 +200,9 @@ const pending = new WeakSet();
 
 // The expected snapshot and stillCurrent guard must be captured before user confirmation.
 // stillCurrent validates the target/session even across focus changes. canWrite
-// must separately guard focus-dependent mutations and the clipboard fallback.
-// Partial writes are not treated as success. Only exact rollback allows clipboard fallback.
+// separately guards focus-dependent mutations. A veto leaves the draft untouched.
 export async function writeEditor(el, text, opts={}) {
-  const {expected=readEditor(el), allowClipboard=true, clipboard,
+  const {expected=readEditor(el),
     stillCurrent=()=>true, canWrite=()=>true, acceptRetained=()=>false, settle=sleep} = opts;
   const mode = kind(el), win = el?.ownerDocument?.defaultView;
   const stale = () => ({status:'stale', reason:'draft-changed'});
@@ -213,13 +212,7 @@ export async function writeEditor(el, text, opts={}) {
   pending.add(el);
   const fallback = async reason => {
     if (!current() || !canWrite() || readEditor(el)!==expected) return stale();
-    if (!allowClipboard) return {status:'blocked',reason};
-    try {
-      const cb = clipboard ?? win.navigator?.clipboard;
-      if (typeof cb?.writeText !== 'function') return {status:'blocked',reason:'clipboard-unavailable'};
-      await cb.writeText(text);
-      return {status:'copied',reason};
-    } catch { return {status:'blocked',reason:'clipboard-denied'}; }
+    return {status:'blocked',reason};
   };
   try {
     // A rich attachment/mention widget cannot be losslessly restored by the plain-text undo.
@@ -248,72 +241,4 @@ export async function writeEditor(el, text, opts={}) {
     // Do not overwrite a fresh edit or copy a possibly superseded proposal.
     return stale();
   } finally { pending.delete(el); }
-}
-
-const sendSelectors = Object.freeze({
-  doubao:[
-    '[data-testid="chat_input_send_button"]',
-    '#flow-end-msg-send',
-    'button[data-testid*="send"]',
-    'button[aria-label*="发送"]'
-  ],
-  deepseek:[
-    '[role="button"][aria-label*="发送"]',
-    '[role="button"][aria-label*="Send"]',
-    'button[aria-label*="发送"]',
-    'button[aria-label*="Send"]'
-  ],
-  kimi:[
-    '[data-testid="msh-chatinput-send-button"]',
-    '.send-button',
-    'button[aria-label*="发送"]'
-  ],
-  chatgpt:[
-    '[data-testid="send-button"]',
-    'button[aria-label*="Send"]'
-  ],
-  demo:['[data-askfirst-demo-send]']
-});
-
-function isUsableSendButton(el) {
-  if (!el || el.nodeType !== 1 || !el.isConnected) return false;
-  if (el.closest?.('[data-askfirst-ui],[hidden],[inert],[aria-hidden="true"]')) return false;
-  if (el.disabled || el.getAttribute?.('aria-disabled') === 'true') return false;
-  if (el.getClientRects && !el.getClientRects().length) return false;
-  const win = el.ownerDocument?.defaultView;
-  if (win?.getComputedStyle?.(el).visibility === 'hidden') return false;
-  return true;
-}
-
-export function findSendButton(doc, site, editor) {
-  if (!doc || !Object.hasOwn(sendSelectors, site)) return null;
-  for (const sel of sendSelectors[site]) {
-    const matches = [...doc.querySelectorAll(sel)].filter(isUsableSendButton);
-    if (matches.length) return matches[0];
-  }
-  let node = editor?.parentElement ?? null;
-  for (let depth = 0; depth < 5 && node; depth++) {
-    const fallback = [...node.querySelectorAll('button[type="submit"], button[aria-label*="发送"], button[aria-label*="Send"]')]
-      .filter(isUsableSendButton);
-    if (fallback.length) return fallback[0];
-    node = node.parentElement;
-  }
-  return null;
-}
-
-export function isSendButton(target, site, editor) {
-  if (!target || !Object.hasOwn(sendSelectors, site)) return null;
-  for (const sel of sendSelectors[site]) {
-    const hit = target.closest?.(sel);
-    if (hit && isUsableSendButton(hit)) return hit;
-  }
-  const btn = target.closest?.('button[type="submit"], button[aria-label*="发送"], button[aria-label*="Send"]');
-  if (btn && isUsableSendButton(btn) && editor) {
-    let node = editor.parentElement;
-    for (let depth = 0; depth < 5 && node; depth++) {
-      if (node.contains?.(btn)) return btn;
-      node = node.parentElement;
-    }
-  }
-  return null;
 }

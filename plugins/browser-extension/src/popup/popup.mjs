@@ -36,11 +36,13 @@ function draw(data) {
   const {settings,status,recent,daemonOnline} = data;
   $('global').checked = settings.enabled;
   $('site-toggle').checked = !!site && settings.sites[site];
-  $('auto-attach').checked = settings.autoAttach !== false;
+  $('auto-attach').checked = settings.useLocalService === true;
   paintSite();
   $('engine').value = settings.preferred;
   $('status').textContent = status.actual === 'onnx' ? '本地智能识别已开启' : status.actual === 'unavailable' ? '本地识别暂未就绪' : '基础规则模式';
-  $('daemon-status').textContent = daemonOnline ? '● 已连通共享记忆大脑（自动套用偏好与黑名单）' : '○ 离线本地引擎模式（未检测到桌面内核）';
+  $('open-ui').disabled=!daemonOnline;
+  $('daemon-status').textContent = !settings.useLocalService ? '草稿只在扩展内判断。开启本机服务后，会把当前草稿交给本机服务处理。' :
+    daemonOnline ? '已连接本机问准服务。' : '没有检测到服务，使用扩展内的识别引擎。';
   $('daemon-status').dataset.online = daemonOnline ? '1' : '0';
   $('engine-note').textContent = status.actual === 'unavailable' ? '未找到本地识别资源，请检查扩展目录是否完整。' : status.actual === 'lite' && !daemonOnline ? '当前仅使用轻量规则；切换到自动可启用本地智能识别。' : '';
   const items = recent.map(x => {
@@ -93,8 +95,8 @@ $('site-toggle').addEventListener('change',e => {
   if (site) update(() => change(config => ({...config,sites:{...config.sites,[site]:enabled}})));
 });
 $('auto-attach').addEventListener('change',e => {
-  const autoAttach = e.target.checked;
-  update(() => change(config => ({...config,autoAttach})));
+  const useLocalService = e.target.checked;
+  update(() => change(config => ({...config,useLocalService})));
 });
 $('engine').addEventListener('change',e => {
   const preferred = e.target.value;

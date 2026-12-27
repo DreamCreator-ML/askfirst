@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "问准 AskFirst",
-  "version": "0.3.0",
-  "description": "在网页 AI 输入框前提供可撤销的本地提醒、快捷补全与共享个人记忆，不替你发送。",
+  "version": "0.4.1",
+  "description": "输入停顿时显示建议。Alt+Q 补全或撤销，Esc 忽略。不会替你发送。",
   "minimum_chrome_version": "123",
   "permissions": [
     "storage",

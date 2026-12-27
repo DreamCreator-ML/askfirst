@@ -157,8 +157,8 @@ export function createWorker(api, fetcher = fetch, now = Date.now, _legacyRandom
     if (!enabledFor(site,before)) return {enabled:false};
     if (typeof text !== 'string' || !text.trim() || text.length > MAX_TEXT) return {enabled:true,result:null};
 
-    // 1. Prefer shared local daemon (unified v4.1 model + personal profile memory)
-    const daemonResult = await tryDaemonRoute(site, text);
+    // Only use the optional loopback service after an explicit opt-in.
+    const daemonResult = before.useLocalService ? await tryDaemonRoute(site, text) : null;
     if (daemonResult) {
       const afterDaemon = await settings();
       if (!enabledFor(site, afterDaemon)) return { enabled: false };
@@ -193,7 +193,7 @@ export function createWorker(api, fetcher = fetch, now = Date.now, _legacyRandom
   async function popupStatus() {
     const cfg = await settings();
     const revision = settingsRevision;
-    const [status, daemonOnline] = await Promise.all([resolveStatus(cfg.preferred), probeDaemon()]);
+    const [status, daemonOnline] = await Promise.all([resolveStatus(cfg.preferred), cfg.useLocalService ? probeDaemon() : false]);
     if (revision !== settingsRevision) return {ok:false,error:OPTIONS_CHANGED};
     const previous = (await session.get(DEBUG_KEY))[DEBUG_KEY];
     return {ok:true,settings:cfg,status,daemonOnline,recent:Array.isArray(previous) ? previous : []};
@@ -205,7 +205,7 @@ export function createWorker(api, fetcher = fetch, now = Date.now, _legacyRandom
       const site = senderSite(sender,id);
       if (!site) return false;
       const work = kind === 'AF_ROUTE' ? route(site,message.text)
-        : settings().then(cfg => ({enabled:enabledFor(site,cfg),site,autoAttach:cfg.autoAttach}));
+        : settings().then(cfg => ({enabled:enabledFor(site,cfg),site}));
       work.then(respond, () => respond({enabled:false,error:'本地路由不可用。'}));
       return true;
     }

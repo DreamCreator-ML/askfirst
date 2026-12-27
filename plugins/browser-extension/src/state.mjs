@@ -36,7 +36,8 @@ export function buildPatch(label, original) {
   return prefix && original.trim() && !hasPatchLead(original) ? prefix+original : null;
 }
 export function removeApplied(applied, current) {
-  if (!applied || applied.mode!=='written') return null;
+  if (!applied || applied.mode!=='written'||applied.appliedText!==current) return null;
+  if (applied.kind==='chips') return applied.original;
   const match=matchPrefix(current);
   // Don't destroy subsequent edits or strip a prefix we can't identify as ours.
   return match && match[0]===applied.label ? current.slice(match[1].length+2) : null;
@@ -53,8 +54,7 @@ export function undoRemember(s, stamp) {if(s.lastApplied===stamp)s.lastApplied=n
 export function uiDecision(s, result, text) {
   if (!text.trim()) return null;
   if (result?.label==='B') return s.dismissed.has('B')?null:'warn';
-  if (s.applied && (s.applied.mode==='copied' && s.applied.original===text ||
-      s.applied.mode==='written' && removeApplied(s.applied,text)!==null)) return 'applied';
+  if (removeApplied(s.applied,text)!==null) return 'applied';
   if (!result || hasPatchLead(text)) return null;
   if (result.label==='S0' && !s.dismissed.has('patch')) return 'ok';
   if (!Object.hasOwn(PATCHES,result.label) || result.action!=='patch' || s.dismissed.has('patch')) return null;

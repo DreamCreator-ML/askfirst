@@ -3,7 +3,7 @@
 <body><main>
   <div class="tag">问准 AskFirst / 本机沙盒</div>
   <h1>先在离线输入框试一遍</h1>
-  <p>这里只模拟网页输入框，不连接聊天网站。默认使用演示权重。按下面示例看提醒；有建议时，任选一条，加入后可撤销。</p>
+  <p>这里只模拟网页输入框，不连接聊天网站。默认在本机离线判断。按下面示例看提醒；有建议时，任选一条，加入后可撤销。</p>
   <div class="switches" aria-label="切换编辑器">
     <button type="button" data-editor-tab="textarea" aria-pressed="true">受控 textarea</button>
     <button type="button" data-editor-tab="editable" aria-pressed="false">分段 contenteditable</button>
@@ -18,7 +18,8 @@
     <button type="button" data-example="这个合同条款里的免赔额是什么意思？">试讲卡点</button>
   </div>
   <p class="tip">当前输入已自己想清楚也可以不加提示。要测试宿主拒绝修改，请先填例句，再勾选「模拟宿主拒绝」。</p>
-  <label class="veto"><input id="veto" type="checkbox"> 模拟宿主拒绝插件写入，查看剪贴板反馈</label>
+  <label class="veto"><input id="veto" type="checkbox"> 模拟宿主拒绝插件写入，查看手动添加提示</label>
+  <div id="demo-suggestions"></div>
   <section class="editor" data-demo-editor-panel="textarea">
     <label for="plain">受控 textarea</label>
     <textarea id="plain" data-askfirst-demo-editor placeholder="在这里输入任意合成文字" rows="5"></textarea>
@@ -30,5 +31,5 @@
     <button type="button" data-demo-manual>模拟手动完成一轮（只清空）</button>
   </section>
   <p id="manual-status" aria-live="polite"></p>
-  <p class="tip">Alt+Q 可手动选补丁。只有你确认时才写入；不会点击发送。此页没有发送接口。</p>
+  <p class="tip">有建议时 Alt+Q 原地补全，再按撤销。Esc 忽略。只有你确认时才写入；不会点击发送。此页没有发送接口。</p>
 </main></body></html>

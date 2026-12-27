@@ -31,7 +31,7 @@ export function sanitizeSettings(raw) {
     enabled: raw?.enabled !== false,
     sites: Object.fromEntries(SITE_IDS.map(site => [site, raw?.sites?.[site] !== false])),
     preferred: ENGINE_PREFERENCES.includes(raw?.preferred) ? raw.preferred : 'auto',
-    autoAttach: raw?.autoAttach !== false
+    useLocalService: raw?.useLocalService === true
   };
 }
 export const enabledFor = (site, settings) => settings.enabled && settings.sites[site] === true;

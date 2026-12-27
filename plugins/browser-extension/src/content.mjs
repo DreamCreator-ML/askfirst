@@ -1,4 +1,4 @@
-import {matchSite,findEditor,isEligibleEditor,readEditor,writeEditor,findSendButton,isSendButton} from './adapters/index.mjs';
+import {matchSite,findEditor,isEligibleEditor,readEditor,writeEditor} from './adapters/index.mjs';
 import {PATCHES,detectPatch,hasPatchLead,createDraft,observeDraft,rememberPatch,undoRemember,buildPatch,removeApplied,uiDecision} from './state.mjs';
 
 import {createMultiTurnGuard} from './multi_turn_guard.mjs';
@@ -6,6 +6,7 @@ import {createComposerTiming, exceedsDraftCap} from './composer_timing.mjs';
 
 const PANEL_CSS = `
 :host{all:initial;position:fixed!important;z-index:2147483647!important;display:block!important;font:13px/1.45 system-ui,"Microsoft YaHei",sans-serif!important;color:#172734!important;color-scheme:light!important}
+:host([data-demo-inline]){position:static!important;margin-top:8px!important}
 *,*::before,*::after{box-sizing:border-box}
 .panel{padding:7px 9px;border:1px solid #bfcfc9;border-radius:15px;background:#f5fbf8;box-shadow:0 3px 12px #142c2421;max-width:100%;max-height:45vh;overflow:auto}
 .row,.choices{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -763,6 +764,7 @@ const warnReasons = Object.freeze({
 });
 export function warningText(result){
   const id=result?.rule_id||'';
+  if (id==='ambiguous_target') return '有多个同名对象，请先核对唯一编号，再决定要操作哪一个。';
   if (/real|live|time/i.test(id)) return warnReasons.realtime;
   if (/med|health/i.test(id)) return warnReasons.medical;
   if (/legal|law/i.test(id)) return warnReasons.legal;
@@ -803,7 +805,7 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     if(exceedsDraftCap(value)&&result?.label!=='B')return {result:null,suppressed:false};
     return turnGuard.decide(result,value);
   };
-  let enabled=true, autoAttach=true, bypassingSend=false, job=0, scanTimer=null, shownKey=null, routeValue=null, selection=null, expanded=false;
+  let enabled=true, job=0, scanTimer=null, shownKey=null, routeValue=null, selection=null, expanded=false;
   let drafts=new WeakMap(), draft=createDraft(), routedText=null, note=null, failedAt=null;
   const retired=new WeakSet();
   function retire(stamp){if(stamp){retired.add(stamp);}}
@@ -834,6 +836,7 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     drafts=new WeakMap();draft=createDraft();editor=null;timing.clearComposition();resetPrompt();return true;
   }
   function position(){
+    if(demo && document.getElementById('demo-suggestions'))return;
     if(!host?.isConnected || !editor?.isConnected || !site) return;
     if(!isEligibleEditor(editor)){detach();return;}
     const r=editor.getBoundingClientRect();
@@ -867,7 +870,13 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
       shadow=host.attachShadow({mode:'open'});
       const sheet=new CSSStyleSheet();sheet.replaceSync(PANEL_CSS);shadow.adoptedStyleSheets=[sheet];
     }
-    if(!host.isConnected) document.body.append(host);
+    if(!host.isConnected){
+      const slot=demo && document.getElementById('demo-suggestions');
+      if(slot){
+        host.setAttribute('data-demo-inline','');
+        slot.append(host);
+      }else document.body.append(host);
+    }
   }
   function button(txt,cb,primary=false,waiting=false){
     const b=make('button',txt);b.type='button';b.disabled=busy||waiting;
@@ -893,9 +902,9 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
       hasValidSelection&&!hasPatchLead(value)&&!draft.dismissed.has('patch')&&value.trim()?'suggest':
       manualPick&&!hasPatchLead(value)&&value.trim()?'manual':
       suppressed&&!hasPatchLead(value)&&!draft.dismissed.has('patch')?'ok':uiDecision(draft,result,value);
-    if(!mode){detach();return;}
+    if(!mode||mode==='ok'||mode==='long'){detach();return;}
     const active=selection || (Object.hasOwn(PATCHES,result?.label)?result.label:null);
-    const key=JSON.stringify([mode,active,expanded,busy,job,autoAttach,suppressed,result?.label,failedAt===value,note?.status,draft.applied?.mode,[...pickedChips].sort()]);
+    const key=JSON.stringify([mode,active,expanded,busy,job,suppressed,result?.label,failedAt===value,note?.status,draft.applied?.mode,[...pickedChips].sort()]);
     ensureHost();
     host.setAttribute('aria-busy',String(busy));
     if(key===shownKey){position();return;}
@@ -914,15 +923,10 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
         ? '超出本机判定长度，未检查风险。'
         : '超过 600 个字符，不自动附加说明。未提示不代表已核实风险。'));
     } else if(mode==='applied'){
-      row.append(make('strong',PATCHES[draft.applied.label].name));
-      if(draft.applied.mode==='written'){
-        row.append(reason('why','已附带优化，尚未发送。'),button('撤销还原',()=>act('undo'),true));
-      } else {
-        row.append(reason('why','已复制到剪贴板，先选中原文，再按 Ctrl+V 粘贴；输入框未改。'),
-          button('关闭',()=>{draft.applied=null;show();}));
-      }
+      row.append(make('strong',draft.applied.kind==='chips'?'已补充背景':PATCHES[draft.applied.label].name),
+        reason('why','已修改草稿，尚未发送。'),button('撤销 · Alt+Q',()=>act('undo'),true));
     } else if(mode==='note'){
-      row.append(reason('why',note.status==='blocked'?'输入框未接受写入，也未复制成功。可以手动复制下方文字。':note.status==='copied'?'原文已复制，输入框没能写回；先选中当前内容，再按 Ctrl+V 粘贴。':'输入框或草稿已变化，没有重试。'),
+      row.append(reason('why',note.status==='blocked'?'当前输入框不允许修改。需要时可手动复制下方文字。':'输入框或草稿已变化，没有重试。'),
         button('关闭',()=>{note=null;show();}));
       if(note.manual!==null){
         const manual=make('textarea');manual.className='manual';manual.setAttribute('aria-label','手动复制文本');
@@ -936,16 +940,10 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
       for(const [id,p] of Object.entries(PATCHES))choices.append(button(p.name,()=>{selection=id;manualPick=false;expanded=false;show();}));
       panel.append(choices);
     } else {
-      if(autoAttach){
-        row.append(make('strong','发送时自动附加：'+PATCHES[active].name),reason('why',PATCHES[active].reason),
-          button('换一种',()=>{expanded=!expanded;show();}),
-          button('这次不加',()=>{selection=null;draft.dismissed.add('patch');expanded=false;manualPick=false;show();}));
-      } else {
-        row.append(make('strong',PATCHES[active].name),reason('why',PATCHES[active].reason),
-          button('加上',()=>act('apply'),true,exceedsDraftCap(value)||!result&&failedAt!==value),
-          button('换一种',()=>{expanded=!expanded;show();}),
-          button('这次不加',()=>{selection=null;draft.dismissed.add('patch');expanded=false;manualPick=false;show();}));
-      }
+      row.append(make('strong',PATCHES[active].name),reason('why',PATCHES[active].reason),
+        button('加上 · Alt+Q',()=>act('apply'),true,exceedsDraftCap(value)||!result&&failedAt!==value),
+        button('换一种',()=>{expanded=!expanded;show();}),
+        button('忽略 · Esc',()=>{selection=null;draft.dismissed.add('patch');expanded=false;manualPick=false;show();}));
       if(mode==='manual'&&result?.label==='B')row.append(reason('why',warningText(result)));
       if(mode==='manual'&&failedAt===value)row.append(reason('why','暂未识别完成，请自行核对风险。'));
       if(expanded){
@@ -995,21 +993,29 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
   async function appendChips(){
     if(busy||composing||!enabled||!isEligibleEditor(editor)||pickedChips.size===0)return;
     const el=editor, s=draft, before=readEditor(el);
-    if(!before.trim())return;
+    if(!before.trim()||routedText!==before||exceedsDraftCap(before)||guarded(before,routeValue).result?.label==='B')return;
     const parts=[...pickedChips].map(x=>x.replace(':','')).join('，');
     const tpl=matchQuickChips(before).join_template||'（补充：{values}）';
     const suffix=tpl.replace('{values}',parts);
-    const nextText=`${before.trim()} ${suffix}`;
+    const nextText=before+' '+suffix;
     const here=location.href, session=drafts, chat=contextId();
     const alive=()=>el.isConnected&&here===location.href&&chat===contextId()&&drafts===session&&session.get(el)===s;
     const active=()=>alive()&&editor===el&&draft===s;
     busy=true;show();
+    let out;
     try{
-      await writeEditor(el,nextText,{expected:before,allowClipboard:false,stillCurrent:alive,
+      out=await writeEditor(el,nextText,{expected:before,stillCurrent:alive,
         canWrite:()=>active()&&enabled&&!composing&&isEligibleEditor(el)});
-    }catch{}
+    }catch{out={status:'stale'};}
     busy=false;
-    pickedChips.clear();
+    if(!alive()){schedule();return;}
+    if(out.status==='written'&&readEditor(el)===nextText){
+      s.applied={kind:'chips',mode:'written',original:before,appliedText:nextText};
+      s.dismissed.add('patch');
+    }
+    if(!active()){schedule();return;}
+    note=out.status==='blocked'?{status:'blocked',value:before,manual:nextText}:null;
+    selection=null;manualPick=false;expanded=false;pickedChips.clear();
     routedText=null;++job;routeValue=null;
     show();schedule();
   }
@@ -1017,7 +1023,7 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     if(busy||composing||!enabled||!isEligibleEditor(editor)) return;
     const el=editor, s=draft, before=readEditor(el);
     const result=routedText===before?guarded(before,routeValue).result:null;
-    const key=manualPick && selection && (result||failedAt===before) && !hasPatchLead(before)?'suggest':uiDecision(s,result,before);
+    const key=selection && (result||failedAt===before) && !hasPatchLead(before)?'suggest':uiDecision(s,result,before);
     if ((verb==='apply'&&exceedsDraftCap(before)) || result?.label==='B')return;
     if((verb==='apply' && key!=='suggest') || (verb==='undo' && key!=='applied')) return;
     const label=selection || result?.label;
@@ -1026,7 +1032,7 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     const here=location.href, session=drafts, chat=contextId();
     // The target may stop being active after mutation without losing ownership.
     // Use the originating editor/session to verify and journal; use active()
-    // for any write or clipboard fallback and for all UI changes.
+    // for any write and for all UI changes.
     const alive=()=>el.isConnected && here===location.href && chat===contextId() && drafts===session && session.get(el)===s;
     const active=()=>alive() && editor===el && draft===s;
     busy=true;show();
@@ -1039,62 +1045,9 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     if(!alive()){schedule();return;}
     if(verb==='undo' && out.status==='written'){
       const stamp=s.applied?.stamp;
-      retire(stamp);undoRemember(s,stamp);turnGuard.revoke();lastVerifiedPrefix=null;
+      if(s.applied?.kind!=='chips'){retire(stamp);undoRemember(s,stamp);turnGuard.revoke();lastVerifiedPrefix=null;}
       s.applied=null;s.dismissed.add('patch');
-    }else if(verb==='apply' && (out.status==='written'||out.status==='copied')){
-      if(out.status==='written'){
-        rememberPatch(s,label);
-        const actual=readEditor(el);
-        // A retained verified prefix counts as explicit, successful application.
-        if(detectPatch(actual)===label){
-          turnGuard.reset();
-          if(turnGuard.adopt({label,written:true,draftText:before}))lastVerifiedPrefix=label;
-          lastObserved=actual;
-        }
-      }
-      s.applied={label,mode:out.status,original:before,stamp:out.status==='written'?s.lastApplied:null};
-      s.dismissed.add('patch');
-    }
-    if(!active()){schedule();return;}
-    const now=readEditor(el);
-    if(verb==='undo'&&out.status==='copied'){
-      // A clipboard copy does not remove the applied prefix or prove undo.
-      note={status:'copied',value:now,manual:null};
-    }
-    if(out.status==='blocked')note={status:'blocked',value:now,manual:replacement};
-    if(out.status==='stale')note={status:'stale',value:now,manual:null};
-    selection=null;expanded=false;manualPick=false;
-    if(out.status==='written'){routedText=null;++job;routeValue=null;}
-    show();schedule();
-  }
-  function pendingAutoLabel(value){
-    if(!autoAttach||!enabled||busy||composing||bypassingSend||!editor||!isEligibleEditor(editor))return null;
-    if(!value.trim()||hasPatchLead(value)||exceedsDraftCap(value)||draft.dismissed.has('patch'))return null;
-    const rawResult=routedText===value?routeValue:null;
-    if(rawResult?.label==='B')return null;
-    if(selection&&Object.hasOwn(PATCHES,selection))return selection;
-    const result=routedText===value?guarded(value,routeValue).result:null;
-    if(!result||result.label==='B'||result.label==='S0')return null;
-    return Object.hasOwn(PATCHES,result.label)?result.label:null;
-  }
-  async function triggerAutoSend(kind,triggerBtn){
-    const el=editor,s=draft,before=readEditor(el);
-    const label=pendingAutoLabel(before);
-    const replacement=label?buildPatch(label,before):null;
-    if(!label||replacement===null)return;
-    const here=location.href,session=drafts,chat=contextId();
-    const alive=()=>el.isConnected&&here===location.href&&chat===contextId()&&drafts===session&&session.get(el)===s;
-    const active=()=>alive()&&editor===el&&draft===s;
-    busy=true;
-    let out={status:'stale'};
-    try{
-      out=await writeEditor(el,replacement,{expected:before,allowClipboard:false,stillCurrent:alive,
-        canWrite:()=>active()&&enabled&&!composing&&isEligibleEditor(el),
-        acceptRetained:after=>detectPatch(after)===label,
-        settle:()=>new Promise(r=>setTimeout(r,20))});
-    }catch{out={status:'stale'};}
-    busy=false;
-    if(alive()&&out.status==='written'){
+    }else if(verb==='apply' && out.status==='written'){
       rememberPatch(s,label);
       const actual=readEditor(el);
       if(detectPatch(actual)===label){
@@ -1102,23 +1055,16 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
         if(turnGuard.adopt({label,written:true,draftText:before}))lastVerifiedPrefix=label;
         lastObserved=actual;
       }
-      s.applied={label,mode:'written',original:before,stamp:s.lastApplied};
+      s.applied={label,mode:out.status,original:before,appliedText:readEditor(el),stamp:s.lastApplied};
       s.dismissed.add('patch');
-      if(active()){selection=null;expanded=false;manualPick=false;routedText=null;++job;routeValue=null;detach();}
     }
-    if(!active())return;
-    bypassingSend=true;
-    try{
-      const sendBtn=(triggerBtn?.isConnected&&!triggerBtn.disabled&&triggerBtn.getAttribute?.('aria-disabled')!=='true'?triggerBtn:null)
-        ??findSendButton(document,site,el);
-      if(sendBtn?.click){
-        sendBtn.click();
-      } else {
-        el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true,cancelable:true}));
-      }
-    }finally{
-      setTimeout(()=>{bypassingSend=false;},120);
-    }
+    if(!active()){schedule();return;}
+    const now=readEditor(el);
+    if(out.status==='blocked')note={status:'blocked',value:now,manual:replacement};
+    if(out.status==='stale')note={status:'stale',value:now,manual:null};
+    selection=null;expanded=false;manualPick=false;
+    if(out.status==='written'){routedText=null;++job;routeValue=null;}
+    show();schedule();
   }
   async function refresh(){
     newURL();
@@ -1128,14 +1074,8 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     if(routedText!==text)s.dismissed.delete('B');
     trackTurn(text);
     observeDraft(s,text);
-    if(s.applied?.mode==='copied' && text===buildPatch(s.applied.label,s.applied.original)){
-      rememberPatch(s,s.applied.label);
-      turnGuard.reset();
-      if(turnGuard.adopt({label:s.applied.label,written:true,draftText:s.applied.original}))lastVerifiedPrefix=s.applied.label;
-      s.applied={...s.applied,mode:'written',stamp:s.lastApplied};
-    }
     if(note?.value!==text)note=null;
-    if(!text.trim()||text.length>24000||hasPatchLead(text)||s.applied?.mode==='copied'&&s.applied.original===text){
+    if(!text.trim()||text.length>24000||hasPatchLead(text)||s.applied?.kind==='chips'&&s.applied.appliedText===text){
       if(routedText!==text){routedText=text;++job;routeValue=null;}
       show();return;
     }
@@ -1216,7 +1156,8 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
     if(composing){detach();return;}
     // Capture clear immediately, even if the next turn is typed within debounce.
     const text=readEditor(editor);
-    if(routedText!==text)draft.dismissed.delete('B');
+    if(routedText!==text){draft.dismissed.clear();note=null;pickedChips.clear();}
+    if(draft.applied?.appliedText!==text) draft.applied=null;
     trackTurn(text,{inputType:e.inputType,explicitInput:e.isTrusted===true});
     observeDraft(draft,text);
     routedText=null;++job;routeValue=null;if(!manualPick)selection=null;expanded=false;show();schedule();
@@ -1252,29 +1193,29 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
       timing.clearComposition();resetPrompt();schedule();
       return;
     }
-    if(!bypassingSend&&editor){
-      const sendBtn=isSendButton(target,site,editor);
-      if(sendBtn&&pendingAutoLabel(readEditor(editor))){
-        e.preventDefault();e.stopImmediatePropagation();
-        void triggerAutoSend('click',sendBtn);
-      }
-    }
   },true);
   document.addEventListener('keydown',e=>{
-    if(e.isTrusted&&!e.isComposing&&!composing&&!e.repeat&&!bypassingSend&&
-       e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&
-       editor?.contains(e.composedPath()[0])&&isEligibleEditor(editor)){
-      if(pendingAutoLabel(readEditor(editor))){
-        e.preventDefault();e.stopImmediatePropagation();
-        void triggerAutoSend('enter',null);
-        return;
-      }
-    }
-    if(!e.isTrusted||e.isComposing||composing||!enabled||busy||!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
-       e.code!=='KeyQ'||e.repeat||!editor?.contains(e.composedPath()[0])||!isEligibleEditor(editor))return;
+    if(!e.isTrusted||e.isComposing||composing||!enabled||busy||e.ctrlKey||e.metaKey||e.shiftKey||
+       !editor?.contains(e.composedPath()[0])||!isEligibleEditor(editor)||newURL())return;
     const text=readEditor(editor);
-    if(!text.trim()||hasPatchLead(text)||exceedsDraftCap(text))return;
-    e.preventDefault();
+    const result=routedText===text?guarded(text,routeValue).result:null;
+    const mode=uiDecision(draft,result,text);
+    if(!e.altKey&&e.key==='Escape'&&host?.isConnected){
+      if(mode==='applied')return;
+      e.preventDefault();e.stopImmediatePropagation();
+      draft.dismissed.add(result?.label==='B'?'B':'patch');
+      expanded=false;manualPick=false;selection=null;note=null;detach();return;
+    }
+    if(!e.altKey||e.code!=='KeyQ'||e.repeat||!text.trim()||(mode!=='applied'&&exceedsDraftCap(text)))return;
+    if(mode==='warn'||result?.label==='B')return;
+    if(mode==='applied'&&draft.applied?.mode==='written'){
+      e.preventDefault();e.stopImmediatePropagation();void act('undo');return;
+    }
+    if(hasPatchLead(text))return;
+    if(mode==='suggest'||(selection&&result&&!draft.dismissed.has('patch'))){
+      e.preventDefault();e.stopImmediatePropagation();void act('apply');return;
+    }
+    e.preventDefault();e.stopImmediatePropagation();
     manualPick=!manualPick;expanded=false;selection=null;note=null;show();
     if(manualPick&&routedText!==text)void refresh();
   },true);
@@ -1301,7 +1242,6 @@ export function installAskFirst({demo=false,demoTabId=null,guardOptions,timingOp
       const r=await message('AF_SITE_STATUS');
       if(seq!==settingsSequence)return;
       enabled=r?.enabled===true;
-      autoAttach=r?.autoAttach!==false;
     }catch{if(seq===settingsSequence)enabled=false;}
     if(seq===settingsSequence){resetPrompt();schedule();}
   }

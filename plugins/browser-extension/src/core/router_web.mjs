@@ -1,3 +1,4 @@
+import { ambiguousTarget } from './ambiguous_target.mjs';
 import { WordPiece, codePointWhitespace, foldWidth } from './tokenizer.mjs';
 
 export const LABELS = Object.freeze(['S0','B','P1','P2','P3','P4','P5']);
@@ -33,6 +34,12 @@ export function makePolicy(config) {
   const classifyL0 = (text) => {
     if (typeof text !== 'string') throw new TypeError('text must be a string');
     const normalized = foldWidth(text).normalize("NFC").replace(/[\p{White_Space}\u001C-\u001F]+/gu, " ").replace(/^ +| +$/g, "");
+    if (/^(?:你好|您好|嗨|早安|早上好|hi|hello|好的?|好嘞|行|可以|收到|明白|了解|知道了|ok|okay|yes|no|嗯+|哦+|谢谢|感谢|继续|开始吧?|就这样|没问题|同意|通过|go|done|next)[!！。.~～\s]*$/iu.test(normalized)) {
+      return {label:'S0',action:'pass',confidence:1,source:'fast_s0_confirm'};
+    }
+    if (ambiguousTarget(text)) {
+      return {label:'B',action:'warn_b',confidence:1,source:'l0',rule_id:'ambiguous_target'};
+    }
     for (const [id, re] of rules) if (re.test(normalized)) {
       return {label:'B', action:'warn_b', confidence:1, source:'l0', rule_id:id};
     }
