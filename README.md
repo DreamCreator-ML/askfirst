@@ -4,22 +4,25 @@
 
 **产品定位**：不想让你为了用好 AI 去钻研提示词，或折腾一堆插件、规则和 Skill——问准的目标是一键安装，把日常高频痛点兜在一个轻量入口里。目前已完成需求澄清、方案挑刺、局部改稿、高危把关和可选跨端共享记忆，其他场景还在持续补齐中。
 
-你照常向 AI 提要求：写清楚了就直接放行；如果缺关键边界、方案有盲区，或者涉及高危操作与状态冲突，问准在本机毫秒级判断一次，提醒 AI 先问最关键的 1–3 个问题或核对范围再动手。它不替换你正在用的 AI；网页扩展只给提醒，发送权完全在你手里。
+你照常向 AI 提要求：写清楚了就直接放行；如果缺关键边界、方案有盲区，或者涉及高危操作与状态冲突，问准在本机毫秒级判断一次，提醒 AI 先问最关键的 1–3 个问题或核对范围再动手。它不替换你正在用的 AI；网页扩展只在你确认后修改草稿，发送仍由你操作。
 
-**最新版本：[v0.3.0 正式版下载](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0)**（全平台 6 包已升级 `v8` 端侧模型与高危规则兜底，零 Python 环境，按你用的客户端选一个即可）。
+**[新版公开试用 v0.4.1-rc.1](https://github.com/DreamCreator-ML/askfirst/releases/tag/v0.4.1-rc.1)** · [上个稳定版本 v0.3.0](https://github.com/DreamCreator-ML/askfirst/releases/tag/v0.3.0)
 
-| 主下载（v0.3.0） | 适合谁 | 安装方式 |
-| --- | --- | --- |
-| [① DSH（肥鱼）插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-DSH-v0.3.0.zip) | 在 DSH 里工作 | 解压到固定目录，Windows 双击 `一键安装到DSH.cmd`（macOS / Linux 运行 `bash install_dsh.sh`），重启 DSH |
-| [② Codex 插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Codex-v0.3.0.zip) | 用 Codex 改代码 | 解压到固定目录，Windows 双击 `一键安装到Codex.cmd`，重启 Codex，按宿主提示审核 Hook |
-| [③ Antigravity 插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Antigravity-v0.3.0.zip) | 用 Antigravity 开发 | 解压，Windows 双击 `一键安装到Antigravity.cmd`，在 Plugins 中确认 `askfirst` 已开启 |
-| [④ WorkBuddy 插件](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-WorkBuddy-v0.3.0.zip) | 用 WorkBuddy 工作 | 解压到固定目录，Windows 双击 `一键安装到WorkBuddy.cmd`，重启 WorkBuddy |
-| [⑤ Chrome / Edge 扩展](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Browser-Extension-v0.3.0.zip) | 在豆包、ChatGPT、DeepSeek、Kimi 网页聊天 | 解压，打开扩展管理页并开启「开发者模式」，点击「加载已解压的扩展程序」选中解压目录 |
-| [⑥ 本地共享记忆（可选）](https://github.com/world-breaker/askfirst/releases/download/v0.3.0/AskFirst-Shared-Memory-v0.3.0.zip) | 在多个 Agent 之间接着做同一件事 | Windows 双击 `一键安装共享记忆.cmd`（macOS / Linux 运行 `bash install_memory.sh`） |
+| 下载 | 如何使用 |
+|---|---|
+| [Windows 客户端](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-Windows-x64-v0.4.1-rc.1.zip) | 完整解压运行 AskFirst.exe，先在 Antigravity 试用 |
+| [Codex](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-Codex-v0.4.1-rc.1.zip) | 双击一键安装到 Codex，重启并检查钩子信任状态 |
+| [Antigravity](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-Antigravity-v0.4.1-rc.1.zip) | 双击一键安装到 Antigravity，在插件设置中检查并新开会话 |
+| [WorkBuddy](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-WorkBuddy-v0.4.1-rc.1.zip) | 双击对应的安装脚本，重启宿主 |
+| [DSH](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-DSH-v0.4.1-rc.1.zip) | 双击对应的安装脚本，重启宿主 |
+| [Chrome / Edge](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-Browser-Extension-v0.4.1-rc.1.zip) | 解压后在扩展管理页加载包含 manifest.json 的目录 |
+| [共享记忆（可选）](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/AskFirst-Shared-Memory-v0.4.1-rc.1.zip) | 安装后打开「查看待确认记忆」，主动开启整理 |
 
-[查看 v0.3.0 全部文件与 SHA256SUMS 校验](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0)。建议解压到固定路径，安装前留一份原配置备份。
+请下载对应 ZIP 并完整解压。Agent 插件需要 Node.js 20 或更高版本，解压后请保留所在目录。[SHA256 校验值](https://github.com/DreamCreator-ML/askfirst/releases/download/v0.4.1-rc.1/SHA256SUMS.txt)。
 
-**可选第 7 包（开发者实验）：[工具调用静默观察器 v0.3.0-beta.1](https://github.com/world-breaker/askfirst/releases/tag/v0.3.0-beta.1)** · 仅限 Windows 上支持原生 `PreToolUse` 的 Codex / Antigravity，默认关闭，需手动配置；只想少返工的日常用户不用装。
+- Windows 客户端和浏览器扩展有建议时可按 Alt+Q 原地应用，再按撤销，Esc 忽略。Windows 版撤销窗口为 10 秒。两者均不代为发送。Windows 为未签名试用版，反重力基本路径已验，Codex 输入框尚待真机验证。
+- 四端 Agent 插件在请求进入模型前给出必要的引导。另装共享记忆并主动开启，才会将简短明确的项目约定、长期偏好放入本机待确认列表。该步骤无需额外模型调用。可忽略、暂停或撤回，撤回不会清除历史备份。
+- 浏览器扩展默认在扩展内判断，启用本机服务后才向本机接口提交当前草稿。浏览器与独立桌面版不会写入待确认队列。
 
 ## 为什么做问准？
 
@@ -42,9 +45,9 @@
 
 ## 日常使用、共享记忆与停用
 
-- **停用与卸载**：桌面端按包内 `一键卸载.cmd`（其他系统见各包脚本）移除并重启宿主；浏览器在扩展管理页关闭或移除。
+- **停用与卸载**：四个 Windows 宿主插件按包内 `一键卸载.cmd` 移除后重启宿主。独立客户端右键退出后可删除程序目录。浏览器在扩展管理页关闭或移除。共享记忆可在确认窗口暂停，卸载插件会保留本机记录。
 - **本地共享记忆**：独立的本机笔记本（`~/.askfirst-memory/`，追加事件日志 + Markdown 快照 + 最近 20 份备份，检索只读 `shared/` 跳过 `private/`）。在一个客户端敲定「导出字段保持兼容」后让它记入共享记忆，换另一个客户端时再查出来接着干。详见 [共享记忆说明](plugins/shared-memory/README.md)。
-- **工具调用观察器**：面向 Codex / Antigravity 原生 `PreToolUse` Hook，默认关闭，手动开启后单次采集 15 分钟，纯规则记录类别、原因码与摘要，不调模型也不拦截执行。详见 [观察器配置与卸载说明](https://github.com/world-breaker/askfirst/blob/v0.3.0-beta.1/plugins/tool-observer/README.md)。
+- **工具调用观察器**：面向 Codex / Antigravity 原生 `PreToolUse` Hook，默认关闭，手动开启后单次采集 15 分钟，纯规则记录类别、原因码与摘要，不调模型也不拦截执行。详见 [观察器配置与卸载说明](https://github.com/DreamCreator-ML/askfirst/blob/v0.3.0-beta.1/plugins/tool-observer/README.md)。
 
 ## 技术读者：从一条消息顺着源码读
 
@@ -66,4 +69,4 @@
 
 ## 许可
 
-采用 [非商业源码可见许可（LICENSE）](LICENSE)：个人非商业自用、学习研究和体验测试免费；未经书面授权禁止商用、二次分发、售卖或集成进收费产品。商业或团队授权请通过 GitHub Issue 联系。
+采用 [非商业源码可见许可（LICENSE）](LICENSE)：个人非商业自用、学习研究和体验测试免费；未经书面授权禁止商用、二次分发、售卖或集成进收费产品。商业或团队授权请通过 GitHub Issue 联系。第三方依赖各自适用原许可，相关说明随发行包提供。
