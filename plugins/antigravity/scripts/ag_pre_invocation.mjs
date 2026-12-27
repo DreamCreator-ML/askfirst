@@ -1,3 +1,4 @@
+import { stage } from '../core/review_queue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -73,6 +74,7 @@ async function main() {
     }
   }
 
+  if (payload.invocationNum === 0 && !payload.continuationActive) stage(text,'antigravity');
   const result = await router.route(text);
 
   if (stateFile && conversationId) {

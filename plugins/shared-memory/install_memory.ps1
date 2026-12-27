@@ -1,12 +1,21 @@
 ﻿$ErrorActionPreference = 'Stop'
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$memRoot = Join-Path $env:USERPROFILE '.askfirst-memory'
+$memRoot = if ($env:ASKFIRST_MEMORY_DIR) { [IO.Path]::GetFullPath($env:ASKFIRST_MEMORY_DIR) } else { Join-Path $env:USERPROFILE '.askfirst-memory' }
 $binDir = Join-Path $memRoot 'bin'
 New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 
-Copy-Item -Force (Join-Path $scriptDir 'memory.mjs') (Join-Path $binDir 'memory.mjs')
+if(Test-Path -LiteralPath (Join-Path $binDir 'native-binding.json')){throw '已接入已有共享库，请使用原记忆入口，避免覆盖。'}
+Get-Command node.exe -ErrorAction Stop | Out-Null
+[IO.Directory]::CreateDirectory((Join-Path $binDir 'core'))|Out-Null
+foreach($file in @('memory.mjs','review.mjs','review_store.mjs','core\review_queue.mjs','review.ps1','查看待确认记忆.cmd')){
+  Copy-Item -LiteralPath (Join-Path $scriptDir $file) -Destination (Join-Path $binDir $file) -Force
+}
 node (Join-Path $binDir 'memory.mjs') init
+if ($LASTEXITCODE -ne 0){throw '初始化失败'}
+node (Join-Path $binDir 'review.mjs') json | Out-Null
+if ($LASTEXITCODE -ne 0){throw '检查记忆工具失败'}
+Write-Output "首次使用请打开「查看待确认记忆」，点「开启整理」。可随时暂停。"
 
 $skillSrc = Join-Path $scriptDir 'SKILL.md'
 $targets = @(

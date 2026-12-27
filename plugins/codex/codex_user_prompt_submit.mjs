@@ -1,3 +1,4 @@
+import { stage } from './core/review_queue.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StandaloneOnnxRouter } from './router_standalone.mjs';
@@ -36,6 +37,7 @@ async function main() {
     emit({});
     return;
   }
+  if (!payload.is_internal_continuation && !payload.is_subagent && typeof payload.prompt === 'string') stage(text,'codex');
   const result = await router.route(text);
   if (!result || result.label === 'S0' || !result.directive) {
     emit({});

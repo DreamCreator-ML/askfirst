@@ -7,6 +7,8 @@ description: 读取与写入本机跨 Agent 统一共享记忆库（~/.askfirst-
 
 本机所有 AI 客户端共用同一份本地记忆目录：`~/.askfirst-memory/`（仅读取 `shared/`，绝不触碰 `private/`）。
 
+自动整理为用户可选功能。只读取 shared/ 中的已确认资料（含 04-AskFirst-*.md）。不要扫描 review-v1、私有区、归档或聊天原文。不要代用户批准、忽略或撤回自动整理的候选。自动整理不会添加对话消息，明确请求手动记忆时才按下文执行。
+
 ## 1. 读取记忆（只读）
 - 直接读取 `~/.askfirst-memory/shared/` 下的文件：
   - `00-PROFILE.md`：用户个人偏好与常用环境

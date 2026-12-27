@@ -2,8 +2,11 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MEM_ROOT="${HOME}/.askfirst-memory"
-mkdir -p "${MEM_ROOT}/bin"
+MEM_ROOT="${ASKFIRST_MEMORY_DIR:-${HOME}/.askfirst-memory}"
+if [ -f "${MEM_ROOT}/bin/native-binding.json" ]; then echo 'Existing native memory writer, refusing to overwrite' >&2; exit 1; fi
+mkdir -p "${MEM_ROOT}/bin/core"
+cp -f "${SCRIPT_DIR}/core/review_queue.mjs" "${MEM_ROOT}/bin/core/"
+cp -f "${SCRIPT_DIR}/review.mjs" "${SCRIPT_DIR}/review_store.mjs" "${MEM_ROOT}/bin/"
 cp -f "${SCRIPT_DIR}/memory.mjs" "${MEM_ROOT}/bin/memory.mjs"
 node "${MEM_ROOT}/bin/memory.mjs" init
 

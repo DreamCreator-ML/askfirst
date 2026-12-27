@@ -1,3 +1,4 @@
+import { stage } from './core/review_queue.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -90,7 +91,8 @@ export function apply(ctx) {
         return next();
       }
 
-      const text = extractUserText(humanPrompts);
+      const text = extractUserText(humanPrompts.slice(-1));
+      if (messages.at(-1)?.source?.kind === 'user') stage(text,'dsh');
       if (!text) {
         return next();
       }

@@ -1,3 +1,4 @@
+import { stage } from './core/review_queue.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StandaloneOnnxRouter } from './router_standalone.mjs';
@@ -46,6 +47,7 @@ async function main() {
       return;
     }
 
+    stage(text,'workbuddy');
     const res = await router.route(text);
     if (!res || res.label === 'S0' || !res.directive) {
       emit({});

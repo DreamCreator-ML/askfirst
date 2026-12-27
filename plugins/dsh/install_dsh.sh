@@ -18,11 +18,11 @@ for prof in desktop headless; do
 import re, sys
 from pathlib import Path
 p = Path(sys.argv[1])
-plugin = sys.argv[2]
+plugin = sys.argv[2].replace("'", "''")
 raw = p.read_text(encoding='utf-8')
 block = f"# >>> askfirst >>>\n- insert:\n    - id: askfirst\n      name: '{plugin}'\n# <<< askfirst <<<"
 if '# >>> askfirst >>>' in raw and '# <<< askfirst <<<' in raw:
-    out = re.sub(r'(?s)# >>> askfirst >>>.*?# <<< askfirst <<<', block, raw)
+    out = re.sub(r'(?s)# >>> askfirst >>>.*?# <<< askfirst <<<', lambda _: block, raw)
 elif re.match(r'(?m)^(?:#.*\n)*\[\s*\]$', raw.strip()):
     headers = [ln for ln in raw.splitlines() if ln.strip().startswith('#')]
     out = ('\n'.join(headers) + '\n' if headers else '') + block + '\n'

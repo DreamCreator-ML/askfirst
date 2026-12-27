@@ -6,6 +6,7 @@ if (-not (Test-Path $pluginPath)) {
     throw "未找到插件入口文件：$pluginPath"
 }
 
+$pluginPath = $pluginPath.Replace("'", "''")
 $profilesRoot = Join-Path $env:USERPROFILE '.dsh\profiles'
 if (-not (Test-Path $profilesRoot)) {
     throw "未找到 DSH 配置目录：$profilesRoot（请先安装并至少启动过一次 DSH）"
@@ -36,11 +37,12 @@ foreach ($prof in $targetProfiles) {
         Copy-Item -LiteralPath $patchFile -Destination $backupFile -Force
     }
 
-    $raw = Get-Content -LiteralPath $patchFile -Raw -Encoding UTF8
+    $raw = [System.IO.File]::ReadAllText($patchFile,[Text.UTF8Encoding]::new($false,$true))
+    if (($raw.Contains($markerStart) -xor $raw.Contains($markerEnd))) {throw "配置中的问准标记不完整：$patchFile"}
     if ($raw -like "*$markerStart*" -and $raw -like "*$markerEnd*") {
         $pattern = "(?s)$([regex]::Escape($markerStart)).*?$([regex]::Escape($markerEnd))"
-        $updated = [regex]::Replace($raw, $pattern, $insertBlock.TrimEnd())
-    } elseif ($raw.Trim() -match '(?m)^(?:#.*\r?\n)*\[\s*\]$') {
+        $updated = [regex]::Replace($raw, $pattern, $insertBlock.TrimEnd().Replace('$','$$'))
+    } elseif (-not $raw.Trim() -or $raw.Trim() -match '(?m)^(?:#.*\r?\n)*\[\s*\]$') {
         $headerLines = ($raw -split "\r?\n") | Where-Object { $_ -match '^\s*#' }
         if ($headerLines.Count -gt 0) {
             $updated = ($headerLines -join "`n") + "`n" + $insertBlock.TrimEnd() + "`n"
